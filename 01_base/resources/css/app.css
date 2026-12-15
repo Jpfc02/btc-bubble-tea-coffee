@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Tipografías del DN01 (alojadas localmente con @fontsource) */
+@import '@fontsource/montserrat/latin-500.css';
+@import '@fontsource/montserrat/latin-600.css';
+@import '@fontsource/open-sans/latin-400.css';
+@import '@fontsource/open-sans/latin-600.css';
+
+/*
+ * Paleta y tipografías definidas en el DN01 (Datos de diseño).
+ * Se declaran una sola vez aquí y toda la aplicación las comparte.
+ */
+@theme {
+    --font-titulo: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-taro: #5B3F8C;   /* primario: botones, encabezados, enlaces */
+    --color-cafe: #3E2A1E;   /* texto principal y títulos primarios */
+    --color-matcha: #4F7A28; /* éxito: pedido listo, factura emitida */
+    --color-crema: #FFF8EE;  /* fondo general */
+    --color-leche: #F3D9E4;  /* superficies destacadas, tarjetas, filas seleccionadas */
+    --color-ambar: #8A5A00;  /* advertencias */
+    --color-rojo: #B3261E;   /* errores y estado crítico */
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    body {
+        background-color: var(--color-crema);
+        color: var(--color-cafe);
+    }
+
+    /* Títulos primarios: Montserrat SemiBold, 28 px (h1) y 24 px (h2), café */
+    h1, h2 {
+        font-family: var(--font-titulo);
+        font-weight: 600;
+        color: var(--color-cafe);
+    }
+    h1 { font-size: 28px; line-height: 1.25; }
+    h2 { font-size: 24px; line-height: 1.25; }
+
+    /* Títulos secundarios: Montserrat Medium, 20 px (h3) y 18 px (h4), morado */
+    h3, h4 {
+        font-family: var(--font-titulo);
+        font-weight: 500;
+        color: var(--color-taro);
+    }
+    h3 { font-size: 20px; line-height: 1.3; }
+    h4 { font-size: 18px; line-height: 1.3; }
+
+    /* Acentos y enlaces: Open Sans SemiBold en morado, subrayado al pasar el cursor */
+    a:not([class]) {
+        color: var(--color-taro);
+        font-weight: 600;
+    }
+    a:not([class]):hover { text-decoration: underline; }
+
+    /* Foco visible para navegación con teclado */
+    :focus-visible {
+        outline: 3px solid var(--color-taro);
+        outline-offset: 2px;
+    }
+}
