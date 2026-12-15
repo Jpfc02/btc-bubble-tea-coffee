@@ -6,10 +6,10 @@
 @source '../**/*.js';
 
 /* Tipografías del DN01 (alojadas localmente con @fontsource) */
-@import '@fontsource/montserrat/latin-500.css';
+/*@import '@fontsource/montserrat/500.css';
 @import '@fontsource/montserrat/latin-600.css';
 @import '@fontsource/open-sans/latin-400.css';
-@import '@fontsource/open-sans/latin-600.css';
+@import '@fontsource/open-sans/latin-600.css';*/
 
 /*
  * Paleta y tipografías definidas en el DN01 (Datos de diseño).
