@@ -1,5 +1,6 @@
 <?php
-
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,4 +22,6 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::view('/', 'inicio')->name('inicio');
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::resource('clientes', ClienteController::class)->only(['index', 'create', 'store', 'show']);
+    Route::resource('usuarios', UsuarioController::class)->except(['show', 'destroy']);
 });
